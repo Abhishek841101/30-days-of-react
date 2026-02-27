@@ -1,33 +1,47 @@
+
+
+
 import React, { useState } from "react";
-import ProfileCard from "./components/ProfileCard";
 import "./App.css";
 
 function App() {
-  const [theme, setTheme] = useState("dark");
-  const [followers, setFollowers] = useState(0);
+  const [input, setInput] = useState("");
 
-  const toggleTheme = () => {
-    setTheme(theme === "dark" ? "light" : "dark");
+  const handleClick = (value) => {
+    setInput(input + value);
   };
 
-  const handleFollow = () => {
-    setFollowers(followers + 1);
+  const clearInput = () => {
+    setInput("");
+  };
+
+  const calculate = () => {
+    try {
+      setInput(eval(input).toString());
+    } catch {
+      setInput("Error");
+    }
   };
 
   return (
-    <div className={`app ${theme}`}>
-      <h1>Day 2 - Advanced Props & State Practice 🚀</h1>
+    <div className="container">
+      <h1>🚀 Day 3 - React Calculator</h1>
 
-      <ProfileCard
-        name="Abhishek Kumar"
-        role="Future Full Stack Developer"
-        bio={`Followers: ${followers}`}
-        onFollow={handleFollow}
-      />
+      <div className="calculator">
+        <input type="text" value={input} readOnly />
 
-      <button className="theme-btn" onClick={toggleTheme}>
-        Toggle Theme
-      </button>
+        <div className="buttons">
+          {["7","8","9","/","4","5","6","*","1","2","3","-","0",".","+"] 
+            .map((btn) => (
+              <button key={btn} onClick={() => handleClick(btn)}>
+                {btn}
+              </button>
+            ))}
+
+          <button className="equal" onClick={calculate}>=</button>
+          <button className="clear" onClick={clearInput}>C</button>
+        </div>
+      </div>
     </div>
   );
 }
